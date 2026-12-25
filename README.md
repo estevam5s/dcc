@@ -1,12 +1,85 @@
-# Docker Control Center (DCC)
+<div align="center">
 
-Uma ferramenta profissional para gerenciamento local de containers Docker, construída com FastAPI (backend) e Next.js (frontend).
+<img src="docs/marca/logo.svg" alt="Logo: Docker Control Center" width="120" />
 
-## Visão Geral
+# Docker Control Center: o Docker local numa tela
+
+**Contêineres, imagens, volumes e redes do seu computador, com logs e terminal no navegador.**
+
+Painel para administrar o Docker local: API em FastAPI falando com o `docker.sock` e interface em Next.js, com logs e estatísticas por WebSocket.
+
+🔗 **Arquivos do Docker Compose:** [docker/](docker/)
+
+> 🤝 **Vai continuar o projeto (você ou outro agente/dev)?** **Use só no seu computador.** O login inicial é público e o acesso ao `docker.sock` equivale a acesso de administrador à máquina. Troque a senha e nunca exponha as portas 3009 e 8000 à internet.
+
+<br/>
+
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Next.js 14](https://img.shields.io/badge/Next.js_14-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+
+</div>
+
+---
+
+## 📑 Sumário
+
+1. [O que é](#-o-que-é)
+2. [É um SaaS ou Micro-SaaS?](#-é-um-saas-ou-micro-saas)
+3. [Visão geral em números](#-visão-geral-em-números)
+4. [Visão Geral](#-visão-geral)
+5. [Funcionalidades](#-funcionalidades)
+6. [Tecnologias Utilizadas](#-tecnologias-utilizadas)
+7. [Arquitetura](#-arquitetura)
+8. [Requisitos](#-requisitos)
+9. [Quick Start](#-quick-start)
+10. [Estrutura do Projeto](#-estrutura-do-projeto)
+11. [Endpoints da API](#-endpoints-da-api)
+12. [Configuração](#-configuração)
+13. [Segurança](#-segurança)
+14. [Desenvolvimento](#-desenvolvimento)
+15. [Troubleshooting](#-troubleshooting)
+16. [Contribuição](#-contribuição)
+17. [Perguntas frequentes](#-perguntas-frequentes)
+18. [Licença](#-licença)
+
+---
+
+## 🎯 O que é
+
+Docker Control Center: painel para gerenciar o Docker local pelo navegador, com contêineres, imagens, volumes, redes, logs em tempo real e terminal. Backend em FastAPI (Python) e interface em Next.js com TypeScript.
+
+---
+
+## 🏷 É um SaaS ou Micro-SaaS?
+
+Ferramenta local para desenvolvedores. Não é um serviço.
+
+---
+
+## 📊 Visão geral em números
+
+| Item | Quantidade |
+|---|---|
+| Arquivos no repositório | 41 |
+| Linhas de código | 2.155 |
+| Linguagens principais | TypeScript (telas), Python, TypeScript, CSS |
+| Telas (rotas de página) | 5 |
+
+Contagem de 25/12/2026, sem dependências nem arquivos gerados pela instalação.
+
+---
+
+## 🔎 Visão Geral
 
 O Docker Control Center é um painel de administração que permite gerenciar todos os aspectos do seu ambiente Docker local de forma intuitiva e eficiente. Ideal para desenvolvedores e administradores de sistemas que precisam de uma interface visual para gerenciar containers, imagens, volumes e redes Docker.
 
-## Funcionalidades
+---
+
+## 🧩 Funcionalidades
 
 ### Dashboard
 - Visão geral completa do ambiente Docker
@@ -39,7 +112,9 @@ O Docker Control Center é um painel de administração que permite gerenciar to
 - Remover redes
 - Visualizar configuração de rede (subnet, gateway)
 
-## Tecnologias Utilizadas
+---
+
+## 🧱 Tecnologias Utilizadas
 
 ### Backend
 - **FastAPI**: Framework web moderno e performático para Python
@@ -59,7 +134,9 @@ O Docker Control Center é um painel de administração que permite gerenciar to
 - **Docker Compose**: Orquestração de containers
 - **Docker Daemon API**: Comunicação via docker.sock
 
-## Arquitetura
+---
+
+## 🧠 Arquitetura
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -78,14 +155,18 @@ O Docker Control Center é um painel de administração que permite gerenciar to
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## Requisitos
+---
+
+## 💻 Requisitos
 
 - Docker Desktop ou Docker Engine instalado e rodando
 - Docker Compose (incluído no Docker Desktop)
 - Porta 3009 disponível (frontend)
 - Porta 8000 disponível (backend)
 
-## Quick Start
+---
+
+## 💻 Quick Start
 
 ### 1. Clone o projeto ou navegue até o diretório
 
@@ -110,7 +191,9 @@ docker-compose up --build
 - **Usuário**: `admin`
 - **Senha**: `admin`
 
-## Estrutura do Projeto
+---
+
+## 🧠 Estrutura do Projeto
 
 ```
 dcc/
@@ -166,7 +249,9 @@ dcc/
 └── README.md                         # Este arquivo
 ```
 
-## Endpoints da API
+---
+
+## 🧭 Endpoints da API
 
 ### Containers
 
@@ -217,7 +302,9 @@ dcc/
 | WS | `/ws/logs/{container_id}` | WebSocket de logs |
 | WS | `/ws/terminal/{container_id}` | WebSocket de terminal |
 
-## Configuração
+---
+
+## 🔑 Configuração
 
 ### Variáveis de Ambiente
 
@@ -243,7 +330,9 @@ As configurações podem ser ajustadas no arquivo `backend/config/settings.py`:
 | Frontend | 3009 | 3000 |
 | Backend | 8000 | 8000 |
 
-## Segurança
+---
+
+## 🔒 Segurança
 
 ### Aviso Importante
 
@@ -261,7 +350,9 @@ O sistema usa autenticação HTTP Basic:
 - Todas as requisições API requerem credenciais
 - O frontend envía as credenciais automaticamente
 
-## Desenvolvimento
+---
+
+## 📌 Desenvolvimento
 
 ### Executando sem Docker
 
@@ -305,7 +396,9 @@ frontend:
     - "SUA_PORTA:3000"
 ```
 
-## Troubleshooting
+---
+
+## 🩹 Troubleshooting
 
 ### Container não conecta ao Docker
 
@@ -323,7 +416,9 @@ Se o frontend não conseguir acessar a API, verifique as configurações de CORS
 
 Se as portas 3009 ou 8000 estiverem em uso, altere as portas no `docker-compose.yml`.
 
-## Contribuição
+---
+
+## 🤝 Contribuição
 
 Sinta-se livre para contribuir com o projeto:
 1. Fork o repositório
@@ -332,18 +427,26 @@ Sinta-se livre para contribuir com o projeto:
 4. Push para a branch
 5. Abra um Pull Request
 
-## Licença
+---
 
-Este projeto é para fins educacionais e de desenvolvimento.
+## ❓ Perguntas frequentes
 
-## Screenshots
+**Posso instalar num servidor?**
+Não como está. Falta autenticação forte e HTTPS.
 
-O Dashboard apresenta:
-- Cards com estatísticas do ambiente Docker
-- Gráficos de uso de CPU e memória
-- Interface escura com tema Docker (#0db7ed)
-- Design moderno e responsivo
+**Funciona com Podman?**
+Não foi testado.
 
 ---
 
-Desenvolvido com FastAPI + Next.js + Docker
+## 📄 Licença
+
+O projeto se declara para fins educacionais e de desenvolvimento. Não há arquivo de licença.
+
+---
+
+<div align="center">
+
+Feito por [Estevam Souza](https://www.estevamsouza.com.br)
+
+</div>
